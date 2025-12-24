@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Training Guide</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+    
+    const CheckCircle = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    );
+    const XCircle = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    );
+    const Lock = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    );
+    const ChevronRight = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="9 18 15 12 9 6"/></svg>
+    );
+    const BookOpen = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    );
+    const HelpCircle = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    );
+    const AlertTriangle = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    );
+
+    const modules = [
+      {
+        id: 1,
+        title: "Copy Time + Line Break",
+        instructions: [
+          "There have been many fails due to experts forgetting to copy time or put line breaks in their annotations.",
+          "These result in automatic failures, and so it is critical that you copy time + put line breaks for every single annotation.",
+          "Right before you are going to submit a task, please make sure to:",
+        ],
+        checklist: [
+          "Make sure that every single annotation has the time copied correctly",
+          "Make sure that every single annotation has a line break between the time and the text"
+        ],
+        quiz: null
+      },
+      {
+        id: 2,
+        title: "Timestamp Errors",
+        instructions: [
+          "When to start timestamps: Start a timestamp when you are able to read the first letter of a word (with the Zoom). Do not start the timestamp for a piece of text if you are unable to read the letter.",
+          "Example: If a word comes on screen in frame #2 but any letter of that word is not visible until frame #7, start the timestamp at frame #7.",
+          "When to end timestamps: The end timestamp for a piece of visual text should be the frame that is directly after the text becomes unreadable (with the Zoom).",
+          "Example: If the final letter of a word is readable in frame #4, and in frame #5 the word is not able to be read, the end timestamp should be frame #5."
+        ],
+        quiz: [
+          {
+            question: "At what frame is this word visible?",
+            type: "single",
+            images: [
+              { label: "Frame 1", src: "https://i.imgur.com/Ipu7ob4.png" },
+              { label: "Frame 2", src: "https://i.imgur.com/yRoRyP3.png" },
+              { label: "Frame 3", src: "https://i.imgur.com/4VrtqDP.png" },
+              { label: "Frame 4", src: "https://i.imgur.com/7YTRkh9.png" }
+            ],
+            options: ["Frame 1", "Frame 2", "Frame 3", "Frame 4"],
+            correct: 2,
+            explanation: "In this example, the text first becomes readable in Frame 3, and so you should start the timestamp for this text in Frame 3. It is not visible in Frames 1 and 2, and in Frame 4 the text has already been visible for a frame."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Only Annotating Visible Text",
+        instructions: [
+          "You should only be writing text that is visible.",
+          "Even if you are able to tell what a word is, you should not annotate that entire word if you aren't able to see every letter.",
+          "Example: If you see a \"Pepsi\" logo, but only the letters \"Pep\" are visible, you should only write down \"Pep\", not \"Pepsi\"."
+        ],
+        quiz: [
+          {
+            question: "What should you be annotating here?",
+            type: "single",
+            images: [{ label: "DraftKings Sportsbook", src: "https://i.imgur.com/jwQgRBE.png" }],
+            options: [
+              "DRA [line break] KING [line break] SPORTSBOOK",
+              "DRAFT [line break] KINGS [line break] SPORTSBOOK",
+              "DRA [line break] KINGS [line break] SPORTSBOOK",
+              "DRAFT [line break] KING [line break] SPORTSBOOK"
+            ],
+            correct: 0,
+            explanation: "Even though you may know that this is an annotation for \"DRAFT KINGS SPORTSBOOK\", you should only be annotating the text that you are actually able to see."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Grouping Errors",
+        instructions: [
+          "A big piece of confusion is when to group text, and when to have separate annotations.",
+          "While it may be easier to group text that is near each other, we should only be grouping text that is part of the exact same object / entity.",
+          "When grouping text, start the timestamp when the first letter of the group becomes readable, and end the timestamp in the frame directly after the last letter of the group becomes unreadable."
+        ],
+        quiz: [
+          {
+            question: "Should each chip bag have its own annotation?",
+            type: "single",
+            images: [{ label: "Chip Bags", src: "https://i.imgur.com/7s4zg4A.png" }],
+            options: ["Yes", "No"],
+            correct: 0,
+            explanation: "Each chip bag should be its own distinct separate annotation. Although it is a more tedious process, each chip bag is its own separate object of visual text, and so you need to have a separate annotation for each bag."
+          },
+          {
+            question: "How should you annotate / group this visual text?",
+            type: "single",
+            images: [{ label: "Stone Pickaxe Inventory", src: "https://i.imgur.com/lxXR7y7.png" }],
+            options: [
+              "Everything grouped together (\"Stone Pickaxe\", \"9\", \"56\", \"25\", \"11\", \"21\", \"2\")",
+              "Everything with its own distinct annotation",
+              "2 annotations (\"Stone Pickaxe\" and \"9\" grouped; \"56\", \"25\", \"11\", \"21\", \"2\" grouped)",
+              "3 annotations (\"Stone Pickaxe\"; \"9\"; \"56\", \"25\", \"11\", \"21\", \"2\" grouped)"
+            ],
+            correct: 3,
+            explanation: "There should be 3 annotations here: \"Stone Pickaxe\"; \"9\"; and \"56\", \"25\", \"11\", \"21\", \"2\" grouped together. \"Stone Pickaxe\" and \"9\" are clearly distinct + separate pieces of visual text. The numbers are all under the same entity, so you can group them together."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Partial Tags",
+        instructions: [
+          "Use <partial> tags for the following scenarios:",
+        ],
+        scenarios: [
+          "When text is fully visible, then becomes partially then completely invisible",
+          "When text is fully visible, becomes fully obscured, then becomes fully visible again within 1 second (also use a <reappear> tag)",
+          "If 100% of the text never becomes fully visible within that timestamped segment",
+          "If text is initially partial but becomes complete in subsequent video frames within the same timestamp, label with the complete text and add <partial>"
+        ],
+        noPartial: "No <partial> tag: When text is 100% visible, then there is a hard frame cut to where the text is not visible at all",
+        quiz: [
+          {
+            question: "Which of the following should have <partial> tags in this image?",
+            type: "multi",
+            images: [{ label: "Basketball/John Starks", src: "https://i.imgur.com/2TSQp8E.png" }],
+            options: [
+              "The moment that made me a John Starks fan forever",
+              "But the reason why",
+              "199 [line break] NB [line break] AYO",
+              "GARDEN",
+              "24",
+              "34",
+              "stockX"
+            ],
+            correct: [2, 4, 5],
+            explanation: "The following should have <partial> tags: \"199 [line break] NB [line break] AYO\", \"24\", and \"34\". They all represent a portion of the entire text, but 100% of the visual text for each element is not visible."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Reappear Tags",
+        instructions: [],
+        rules: [
+          { condition: "Text disappears for < 1 second and reappears for < 1 second", actions: ["1 annotation", "annotate as if it doesn't leave screen", "add <reappear> tag"] },
+          { condition: "Text disappears for < 1 second and reappears for > 1 second", actions: ["1 annotation", "annotate as if it doesn't leave screen", "add <reappear> tag"] },
+          { condition: "Text disappears for > 1 second and reappears for any amount of time", actions: ["2 annotations", "annotate only when text is on screen", "NO <reappear> tag"] },
+          { condition: "Text appears for < 1 second, disappears for < 1 second, reappears for > 1 second", actions: ["1 annotation", "annotate as if it doesn't leave screen", "add <reappear> tag"] }
+        ],
+        quiz: null
+      }
+    ];
+
+    function TrainingGuide() {
+      const [currentModule, setCurrentModule] = useState(0);
+      const [completedModules, setCompletedModules] = useState([]);
+      const [quizState, setQuizState] = useState({});
+      const [showInstructions, setShowInstructions] = useState(true);
+      const [showCompletion, setShowCompletion] = useState(false);
+
+      const module = modules[currentModule];
+      const isCompleted = completedModules.includes(module.id);
+      const canAccess = (idx) => idx === 0 || completedModules.includes(modules[idx - 1].id);
+
+      const handleAnswer = (qIdx, answer) => {
+        const key = `${module.id}-${qIdx}`;
+        if (quizState[key]?.submitted) return;
+        
+        const q = module.quiz[qIdx];
+        if (q.type === 'multi') {
+          const current = quizState[key]?.selected || [];
+          const updated = current.includes(answer) 
+            ? current.filter(a => a !== answer)
+            : [...current, answer];
+          setQuizState({ ...quizState, [key]: { selected: updated, submitted: false } });
+        } else {
+          setQuizState({ ...quizState, [key]: { selected: answer, submitted: false } });
+        }
+      };
+
+      const submitAnswer = (qIdx) => {
+        const key = `${module.id}-${qIdx}`;
+        const current = quizState[key];
+        if (!current || (Array.isArray(current.selected) && current.selected.length === 0) || current.selected === undefined) return;
+        
+        const q = module.quiz[qIdx];
+        let isCorrect;
+        if (q.type === 'multi') {
+          const selected = [...current.selected].sort();
+          const correct = [...q.correct].sort();
+          isCorrect = selected.length === correct.length && selected.every((v, i) => v === correct[i]);
+        } else {
+          isCorrect = current.selected === q.correct;
+        }
+        
+        setQuizState({ ...quizState, [key]: { ...current, submitted: true, correct: isCorrect } });
+      };
+
+      const allQuizComplete = () => {
+        if (!module.quiz) return true;
+        return module.quiz.every((_, idx) => {
+          const key = `${module.id}-${idx}`;
+          const state = quizState[key];
+          return state && state.submitted === true && state.correct === true;
+        });
+      };
+
+      const completeModule = () => {
+        if (!completedModules.includes(module.id)) {
+          setCompletedModules([...completedModules, module.id]);
+        }
+        if (currentModule < modules.length - 1) {
+          setCurrentModule(currentModule + 1);
+          setShowInstructions(true);
+        } else {
+          setShowCompletion(true);
+        }
+      };
+
+      const progress = (completedModules.length / modules.length) * 100;
+
+      if (showCompletion) {
+        return (
+          <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-center">
+            <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-10 max-w-xl text-center">
+              <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle size={48} className="text-green-400" />
+              </div>
+              <p className="text-2xl font-semibold text-emerald-400 mb-4">Thank you for completing this module.</p>
+              <p className="text-xl text-amber-400 mb-4">Your submission has been recorded.</p>
+              <p className="text-xl text-purple-400">Please direct message Luke on Slack so that he can unpause your Insightful, so that you can get back to tasking :)</p>
+            </div>
+          </div>
+        );
+      }
+
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+          {/* Header */}
+          <div className="bg-slate-800/50 border-b border-slate-700 px-6 py-4">
+            <div className="max-w-6xl mx-auto">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                QA Training Guide
+              </h1>
+              <div className="mt-3 flex items-center gap-3">
+                <div className="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
+                  <div 
+                    className="h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-500"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <span className="text-sm text-slate-400">{completedModules.length}/{modules.length} Complete</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-6xl mx-auto p-6 flex gap-6">
+            {/* Sidebar */}
+            <div className="w-64 flex-shrink-0">
+              <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-4">
+                <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">Modules</h2>
+                <div className="space-y-2">
+                  {modules.map((m, idx) => {
+                    const accessible = canAccess(idx);
+                    const completed = completedModules.includes(m.id);
+                    const active = idx === currentModule;
+                    
+                    return (
+                      <button
+                        key={m.id}
+                        onClick={() => accessible && (setCurrentModule(idx), setShowInstructions(true))}
+                        disabled={!accessible}
+                        className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 transition-all ${
+                          active ? 'bg-blue-600 text-white' :
+                          completed ? 'bg-green-600/20 text-green-400 hover:bg-green-600/30' :
+                          accessible ? 'bg-slate-700/50 text-slate-300 hover:bg-slate-700' :
+                          'bg-slate-800/30 text-slate-500 cursor-not-allowed'
+                        }`}
+                      >
+                        {completed ? <CheckCircle size={16} /> : 
+                         !accessible ? <Lock size={16} /> : 
+                         <span className="w-4 h-4 rounded-full border-2 border-current" />}
+                        <span className="text-sm truncate">M{m.id}: {m.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Main Content */}
+            <div className="flex-1">
+              <div className="bg-slate-800/50 rounded-xl border border-slate-700 overflow-hidden">
+                {/* Module Header */}
+                <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 px-6 py-4 border-b border-slate-700">
+                  <div className="flex items-center gap-2 text-blue-400 text-sm mb-1">
+                    <BookOpen size={16} />
+                    Module {module.id} of {modules.length}
+                  </div>
+                  <h2 className="text-xl font-bold">{module.title}</h2>
+                </div>
+
+                {/* Content */}
+                <div className="p-6">
+                  {showInstructions ? (
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold flex items-center gap-2">
+                        <AlertTriangle size={20} className="text-yellow-400" />
+                        Instructions
+                      </h3>
+                      
+                      {module.instructions.map((text, i) => (
+                        <p key={i} className="text-slate-300 leading-relaxed">{text}</p>
+                      ))}
+                      
+                      {module.checklist && (
+                        <ul className="space-y-2 mt-4">
+                          {module.checklist.map((item, i) => (
+                            <li key={i} className="flex items-start gap-2 text-slate-300">
+                              <span className="text-blue-400 font-bold">{i + 1}.</span>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {module.scenarios && (
+                        <ul className="space-y-2 mt-4 bg-slate-700/30 rounded-lg p-4">
+                          {module.scenarios.map((s, i) => (
+                            <li key={i} className="flex items-start gap-2 text-slate-300">
+                              <span className="text-green-400">✓</span>
+                              {s}
+                            </li>
+                          ))}
+                          {module.noPartial && (
+                            <li className="flex items-start gap-2 text-slate-400 mt-3 pt-3 border-t border-slate-600">
+                              <span className="text-red-400">✗</span>
+                              {module.noPartial}
+                            </li>
+                          )}
+                        </ul>
+                      )}
+
+                      {module.rules && (
+                        <div className="space-y-3 mt-4">
+                          {module.rules.map((r, i) => (
+                            <div key={i} className="bg-slate-700/30 rounded-lg p-4">
+                              <p className="text-blue-300 font-medium mb-2">{r.condition}</p>
+                              <ul className="space-y-1">
+                                {r.actions.map((action, aIdx) => {
+                                  const colors = ["text-emerald-400", "text-amber-400", "text-pink-400"];
+                                  return (
+                                    <li key={aIdx} className={`text-sm flex items-center gap-2 ${colors[aIdx]}`}>
+                                      <span>•</span> {action}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="pt-4">
+                        {module.quiz ? (
+                          <button
+                            onClick={() => setShowInstructions(false)}
+                            className="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                          >
+                            Start Quiz <ChevronRight size={18} />
+                          </button>
+                        ) : (
+                          <button
+                            onClick={completeModule}
+                            className="bg-green-600 hover:bg-green-500 px-6 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                          >
+                            Complete Module <CheckCircle size={18} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-8">
+                      <h3 className="text-lg font-semibold flex items-center gap-2">
+                        <HelpCircle size={20} className="text-purple-400" />
+                        Quiz
+                      </h3>
+
+                      {module.quiz.map((q, qIdx) => {
+                        const key = `${module.id}-${qIdx}`;
+                        const state = quizState[key] || {};
+                        
+                        return (
+                          <div key={qIdx} className="bg-slate-700/30 rounded-xl p-5">
+                            <p className="font-medium mb-4">Q{qIdx + 1}: {q.question}</p>
+                            
+                            {/* Images */}
+                            <div className="flex flex-wrap gap-3 mb-4">
+                              {q.images.map((img, i) => (
+                                <div key={i} className="flex flex-col items-center">
+                                  <img src={img.src} alt={img.label} className="max-h-48 rounded-lg border border-slate-600" />
+                                  <span className="text-slate-400 text-sm mt-1">{img.label}</span>
+                                </div>
+                              ))}
+                            </div>
+
+                            {/* Options */}
+                            <div className="space-y-2">
+                              {q.options.map((opt, oIdx) => {
+                                const isSelected = q.type === 'multi' 
+                                  ? (state.selected || []).includes(oIdx)
+                                  : state.selected === oIdx;
+                                const isCorrectOption = q.type === 'multi'
+                                  ? q.correct.includes(oIdx)
+                                  : q.correct === oIdx;
+                                
+                                let optClass = 'border-slate-600 hover:border-slate-500';
+                                if (state.submitted) {
+                                  if (isCorrectOption) optClass = 'border-green-500 bg-green-500/10';
+                                  else if (isSelected) optClass = 'border-red-500 bg-red-500/10';
+                                } else if (isSelected) {
+                                  optClass = 'border-blue-500 bg-blue-500/10';
+                                }
+
+                                return (
+                                  <button
+                                    key={oIdx}
+                                    onClick={() => handleAnswer(qIdx, oIdx)}
+                                    disabled={state.submitted}
+                                    className={`w-full text-left px-4 py-3 rounded-lg border-2 transition-all flex items-center gap-3 ${optClass}`}
+                                  >
+                                    <span className={`w-5 h-5 rounded-${q.type === 'multi' ? 'md' : 'full'} border-2 flex items-center justify-center flex-shrink-0 ${isSelected ? 'border-current bg-current' : 'border-slate-500'}`}>
+                                      {isSelected && <span className="text-white text-xs">✓</span>}
+                                    </span>
+                                    <span className="text-sm">{opt}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {/* Submit / Result */}
+                            {!state.submitted ? (
+                              <button
+                                onClick={() => submitAnswer(qIdx)}
+                                disabled={state.selected === undefined && !(state.selected?.length > 0)}
+                                className="mt-4 bg-purple-600 hover:bg-purple-500 disabled:bg-slate-600 disabled:cursor-not-allowed px-5 py-2 rounded-lg font-medium transition-colors"
+                              >
+                                Submit Answer
+                              </button>
+                            ) : (
+                              <div className={`mt-4 p-4 rounded-lg ${state.correct ? 'bg-green-500/20 border border-green-500/50' : 'bg-red-500/20 border border-red-500/50'}`}>
+                                <div className="flex items-center gap-2 font-medium mb-2">
+                                  {state.correct ? (
+                                    <><CheckCircle size={18} className="text-green-400" /> Correct!</>
+                                  ) : (
+                                    <><XCircle size={18} className="text-red-400" /> Incorrect</>
+                                  )}
+                                </div>
+                                <p className="text-sm text-slate-300">{q.explanation}</p>
+                                {!state.correct && (
+                                  <button
+                                    onClick={() => setQuizState({ ...quizState, [key]: { selected: q.type === 'multi' ? [] : undefined, submitted: false } })}
+                                    className="mt-3 text-sm text-blue-400 hover:text-blue-300"
+                                  >
+                                    Try Again
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+
+                      {allQuizComplete() && (
+                        <button
+                          onClick={completeModule}
+                          className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors w-full justify-center"
+                        >
+                          Complete Module & Continue <ChevronRight size={18} />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<TrainingGuide />, document.getElementById('root'));
+  </script>
+</body>
+</html>
